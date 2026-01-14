@@ -26,7 +26,7 @@ products.forEach((products) => {
       </div>
 
       <div class="product-quantity-container">
-        <select>
+        <select class="js-quantity-selector-${products.id} potato-1">
           <option selected value="1">1</option>
           <option value="2">2</option>
           <option value="3">3</option>
@@ -56,10 +56,16 @@ products.forEach((products) => {
 });
 
 console.log(displayProductsHTML);
+/* v  makes the generated html show on screen */
 document.querySelector('.js-products-grid').innerHTML = displayProductsHTML;
-document.querySelectorAll('.js-add-to-cart').forEach((button, index) => {
+
+
+/* v  make add to cart button functional */
+document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
     const productId = button.dataset.productId;
+    /* v  select the quantity which to add to cart */
+    let addToCartQuantity = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
 
     /* v  logic for dealing with duplicates */
     let matchingItem;
@@ -72,12 +78,12 @@ document.querySelectorAll('.js-add-to-cart').forEach((button, index) => {
 
     if (matchingItem)
     {
-      matchingItem.quantity += 1;
+      matchingItem.quantity += addToCartQuantity;
     } /* ^  dealing with duplicates */
     else {
       cart.push({
         productId: productId,
-        quantity: 1
+        quantity: addToCartQuantity
       })
     }
     console.log(button.dataset)
@@ -89,7 +95,10 @@ document.querySelectorAll('.js-add-to-cart').forEach((button, index) => {
     
     /* v  display cartQuantity */
     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+
+    
   })
 })
 
 /* ^  generate html */ 
+
