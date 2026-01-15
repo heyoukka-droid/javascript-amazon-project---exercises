@@ -63,54 +63,72 @@ console.log(displayProductsHTML);
 document.querySelector('.js-products-grid').innerHTML = displayProductsHTML;
 
 
+/* v  adding items to cart logic */
+function addToCart(importedProductId){
+  /*                    ^ productId goes there */
+  /* v  select the quantity which to add to cart (selects the right product with id) */
+  let addToCartQuantity = Number(document.querySelector(`.js-quantity-selector-${importedProductId}`).value);
+  /* v  logic for dealing with duplicates */
+  let matchingItem;
+  cart.forEach((cartItem) => {
+    if (importedProductId === cartItem.productId)
+    {
+      matchingItem = cartItem;
+    }  
+  })
+
+  if (matchingItem)
+  {
+    matchingItem.quantity += addToCartQuantity;
+  } /* ^  dealing with duplicates */
+  else {
+    cart.push({
+      productId: importedProductId,
+      quantity: addToCartQuantity
+    })
+  }
+}
+
+
+function updateCartQuantity (){
+  let cartTotalQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartTotalQuantity += cartItem.quantity;
+  });
+  
+  /* v  display cartQuantity */
+  document.querySelector('.js-cart-quantity').innerHTML = cartTotalQuantity;
+}
+
+
+function addedText(importedTimeoutId, importedProductId){
+  /* v  added text */
+  document.querySelector(`.js-added-to-cart-message-${importedProductId}`).classList.add('css-display-added-text');
+  
+  /* v  reset text removing timer */ 
+  clearTimeout(importedTimeoutId);
+  /* v  remove added text */
+  importedTimeoutId = setTimeout(() => {
+    document.querySelector(`.js-added-to-cart-message-${importedProductId}`).classList.remove('css-display-added-text')
+  }, 2000);
+}
+
+
 /* v  make add to cart button functional */
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   let timeoutId; /* saves timeout id */
   button.addEventListener('click', () => {
     const productId = button.dataset.productId;
     //const { productId } = button.dataset; // 13h destructured version
-    /* v  select the quantity which to add to cart */
-    let addToCartQuantity = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
-
-    /* v  added text */
-    document.querySelector(`.js-added-to-cart-message-${productId}`).classList.add('css-display-added-text');
     
-    /* v  reset text removing timer */ 
-    clearTimeout(timeoutId);
-    /* v  remove added text */
-    timeoutId = setTimeout(() => {
-      document.querySelector(`.js-added-to-cart-message-${productId}`).classList.remove('css-display-added-text')
-    }, 2000);
-    console.log(timeoutId)
+    addedText(timeoutId, productId);
     
-    /* v  logic for dealing with duplicates */
-    let matchingItem;
-    cart.forEach((cartItem) => {
-      if (productId === cartItem.productId)
-      {
-        matchingItem = cartItem;
-      }  
-    })
+    
+    addToCart(productId);
 
-    if (matchingItem)
-    {
-      matchingItem.quantity += addToCartQuantity;
-    } /* ^  dealing with duplicates */
-    else {
-      cart.push({
-        productId: productId,
-        quantity: addToCartQuantity
-      })
-    }
     console.log(button.dataset)
 
-    let cartQuantity = 0;
-    cart.forEach((cartItem) => {
-      cartQuantity += cartItem.quantity;
-    });
-    
-    /* v  display cartQuantity */
-    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+    updateCartQuantity();
 
     console.log(cart)
   })
