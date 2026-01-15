@@ -2,7 +2,7 @@ import {cart, removeFromCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
-
+/* v  generate html for each cart item */
 let cartSummaryHTML = '';
 
 cart.forEach((cartItem) => {
@@ -109,7 +109,7 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
     document.querySelector(`.js-cart-item-container-${productId}`)
     console.log(container)
     container.remove();
-      
+
     console.log(cart)
   })
   
