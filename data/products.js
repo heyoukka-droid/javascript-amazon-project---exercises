@@ -656,5 +656,27 @@ const products = [
       "apparel",
       "mens"
     ]
+  },
+  {
+    image: "images/products/backpack.jpg",
+    id: 'id1',
+    name: 'backpack',
+    rating: {
+      stars: 4.5,
+      count: 123
+    },
+    priceCents: 2400,
+    keywords: ['backpack']
+  }, 
+  {
+    name: 'umbrella',
+    rating: {
+      count: 421, 
+      stars: 4
+    },
+    id: 'id2',
+    priceCents: 1500,
+    keywords: ['umberlla'],
+    image: 'images/products/umbrella.jpg'
   }
 ];

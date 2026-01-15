@@ -1,3 +1,5 @@
+import {cart} from '../data/cart.js';
+
 /* v  generate html */
 let displayProductsHTML = ''; 
 
@@ -26,7 +28,7 @@ products.forEach((products) => {
       </div>
 
       <div class="product-quantity-container">
-        <select class="js-quantity-selector-${products.id} potato-1">
+        <select class="js-quantity-selector-${products.id}">
           <option selected value="1">1</option>
           <option value="2">2</option>
           <option value="3">3</option>
@@ -42,7 +44,7 @@ products.forEach((products) => {
 
       <div class="product-spacer"></div>
 
-      <div class="added-to-cart">
+      <div class="added-to-cart js-added-to-cart-message-${products.id}">
         <img src="images/icons/checkmark.png">
         Added
       </div>
@@ -62,11 +64,24 @@ document.querySelector('.js-products-grid').innerHTML = displayProductsHTML;
 
 /* v  make add to cart button functional */
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+  let timeoutId; /* saves timeout id */
   button.addEventListener('click', () => {
     const productId = button.dataset.productId;
+    //const { productId } = button.dataset; // 13h destructured version
     /* v  select the quantity which to add to cart */
     let addToCartQuantity = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
 
+    /* v  added text */
+    document.querySelector(`.js-added-to-cart-message-${productId}`).classList.add('css-display-added-text');
+    
+    /* v  reset text removing timer */ 
+    clearTimeout(timeoutId);
+    /* v  remove added text */
+    timeoutId = setTimeout(() => {
+      document.querySelector(`.js-added-to-cart-message-${productId}`).classList.remove('css-display-added-text')
+    }, 2000);
+    console.log(timeoutId)
+    
     /* v  logic for dealing with duplicates */
     let matchingItem;
     cart.forEach((cartItem) => {
@@ -96,7 +111,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     /* v  display cartQuantity */
     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
 
-    
+    console.log(cart)
   })
 })
 
