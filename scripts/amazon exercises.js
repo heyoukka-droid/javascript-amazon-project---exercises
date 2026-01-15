@@ -1,4 +1,4 @@
-import {cart} from '../data/cart.js';
+import {cart, addToCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 
 /* v  generate html */
@@ -58,39 +58,15 @@ products.forEach((products) => {
   `
 });
 
+
 console.log(displayProductsHTML);
 /* v  makes the generated html show on screen */
 document.querySelector('.js-products-grid').innerHTML = displayProductsHTML;
-
-
-/* v  adding items to cart logic */
-function addToCart(importedProductId){
-  /*                    ^ productId goes there */
-  /* v  select the quantity which to add to cart (selects the right product with id) */
-  let addToCartQuantity = Number(document.querySelector(`.js-quantity-selector-${importedProductId}`).value);
-  /* v  logic for dealing with duplicates */
-  let matchingItem;
-  cart.forEach((cartItem) => {
-    if (importedProductId === cartItem.productId)
-    {
-      matchingItem = cartItem;
-    }  
-  })
-
-  if (matchingItem)
-  {
-    matchingItem.quantity += addToCartQuantity;
-  } /* ^  dealing with duplicates */
-  else {
-    cart.push({
-      productId: importedProductId,
-      quantity: addToCartQuantity
-    })
-  }
-}
+/* ^  generate html */ 
 
 
 function updateCartQuantity (){
+  /*             ^ updates the html. thats why its here */
   let cartTotalQuantity = 0;
   cart.forEach((cartItem) => {
     cartTotalQuantity += cartItem.quantity;
@@ -114,17 +90,16 @@ function addedText(importedTimeoutId, importedProductId){
 }
 
 
-/* v  make add to cart button functional */
+/* v  make "add to cart" button functional */
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   let timeoutId; /* saves timeout id */
-  button.addEventListener('click', () => {
+  button.addEventListener('click', (test, index) => {
     const productId = button.dataset.productId;
     //const { productId } = button.dataset; // 13h destructured version
     
     addedText(timeoutId, productId);
     
-    
-    addToCart(productId);
+    addToCart(productId); // function in cart.js file
 
     console.log(button.dataset)
 
@@ -134,5 +109,5 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   })
 })
 
-/* ^  generate html */ 
+
 
