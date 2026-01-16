@@ -74,7 +74,10 @@ function updateCartQuantity (){
   });
   
   /* v  display cartQuantity in the cart */
+  if (cartTotalQuantity > 0)
+  {
   document.querySelector('.js-cart-quantity').innerHTML = cartTotalQuantity;
+  }
 }
 
 
@@ -111,4 +114,4 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
 })
 
 
-
+updateCartQuantity();
