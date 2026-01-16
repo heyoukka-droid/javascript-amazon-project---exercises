@@ -1,4 +1,4 @@
-import {cart, removeFromCart} from '../data/cart.js';
+import {cart, removeFromCart, calculateCartQuantity} from '../data/cart.js';
 import {products} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
@@ -117,14 +117,13 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
 
 
 export function updateCartQuantity (){
-  /*             ^ updates the html. thats why its here */
-  let cartTotalQuantity = 0;
-  cart.forEach((cartItem) => {
-    cartTotalQuantity += cartItem.quantity;
-  });
+  /*             ^ updates the html. thats why its here instead of cart.js*/
+  let cartTotalQuantity = calculateCartQuantity();
   
   /* v  display cartQuantity */
   document.querySelector('.js-middle-checkout-link').innerHTML = cartTotalQuantity;
 }
 
 updateCartQuantity();
+
+

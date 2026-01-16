@@ -79,3 +79,12 @@ export function removeFromCart(productId){
 }
 
 
+/* v  calculates cart's total quantity */
+export function calculateCartQuantity(){
+  let cartTotalQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartTotalQuantity += cartItem.quantity;
+  });
+  
+  return cartTotalQuantity;
+}
