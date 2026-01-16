@@ -48,6 +48,21 @@ export function addToCart(importedProductId){
 }
 
 
+/* v  this is same function as in the "amazon exercises", but to avoid importing
+and creating a reference error due to importing from amazon exercises that hasnt finished
+running yet, the duplicate is here*/
+export function updateCartQuantity (){
+  /*             ^ updates the html. thats why its here */
+  let cartTotalQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartTotalQuantity += cartItem.quantity;
+  });
+  
+  /* v  display cartQuantity in link */
+  document.querySelector('.js-middle-checkout-link').innerHTML = cartTotalQuantity;
+}
+
+
 /* v  removes from the cart by making a newCart and updating the old cart */
 export function removeFromCart(productId){
   const newCart = [];
@@ -59,6 +74,7 @@ export function removeFromCart(productId){
   })
 
   cart = newCart;
+  updateCartQuantity();
   saveToStorage();
 }
 

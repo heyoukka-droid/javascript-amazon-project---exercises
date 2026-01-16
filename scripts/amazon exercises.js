@@ -67,13 +67,13 @@ document.querySelector('.js-products-grid').innerHTML = displayProductsHTML;
 
 
 function updateCartQuantity (){
-  /*             ^ updates the html. thats why its here */
+  /*             ^ updates the html. thats why its here instead of cart.js */
   let cartTotalQuantity = 0;
   cart.forEach((cartItem) => {
     cartTotalQuantity += cartItem.quantity;
   });
   
-  /* v  display cartQuantity */
+  /* v  display cartQuantity in the cart */
   document.querySelector('.js-cart-quantity').innerHTML = cartTotalQuantity;
 }
 

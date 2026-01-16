@@ -110,7 +110,21 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
     console.log(container)
     container.remove();
 
-    console.log(cart)
+    console.log(cart);
   })
   
 })
+
+
+export function updateCartQuantity (){
+  /*             ^ updates the html. thats why its here */
+  let cartTotalQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartTotalQuantity += cartItem.quantity;
+  });
+  
+  /* v  display cartQuantity */
+  document.querySelector('.js-middle-checkout-link').innerHTML = cartTotalQuantity;
+}
+
+updateCartQuantity();
