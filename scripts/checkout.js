@@ -47,7 +47,8 @@ cart.forEach((cartItem) => {
             data-product-id="${matchingProduct.id}">
               Update
             </span>
-            <input class="quantity-input js-quantity-input-${matchingProduct.id}"> 
+            <input class="quantity-input js-quantity-input-${matchingProduct.id}"
+            data-product-id="${matchingProduct.id}"> 
             <span class="save-quantity-link link-primary js-save-quantity-link"
             data-product-id="${matchingProduct.id}">Save</span>
 
@@ -155,21 +156,41 @@ document.querySelectorAll('.js-update-link').forEach((updateLink) => {
 })
 
 
-/* v  add a button for all save links */
-document.querySelectorAll('.js-save-quantity-link').forEach((saveLink, index) => {
-  saveLink.addEventListener('click', () => {
-    const productId = saveLink.dataset.productId;
-    //console.log(productId, 'id');
-    let container = /* v  didnt fit so its in the next line. selects specific product */
-    document.querySelector(`.js-cart-item-container-${productId}`);
-    container.classList.remove('is-editing-quantity');
-  
-    /* v  get inputfield's value */
-    let inputElement = document.querySelector(`.js-quantity-input-${productId}`);
-    /* v  get turn input fields value to number */
-    let inputValue = Number(inputElement.value);
+/* v  saves the input quantity & func updateQuantity changes the carts quantity & displays it */
+function changeQuantity(importedProductId){
+  let container = /* v  selects specific product. didnt fit so its in the next line */
+  document.querySelector(`.js-cart-item-container-${importedProductId}`);
+  /* v  hides the input box and save link */
+  container.classList.remove('is-editing-quantity');
 
-    updateQuantity(productId, inputValue);
+  /* v  get inputfield's value */
+  let inputElement = document.querySelector(`.js-quantity-input-${importedProductId}`);
+  /* v  get turn input fields value to number */
+  let inputValue = Number(inputElement.value);
+  /* v  save new quantity to cart item */
+  updateQuantity(importedProductId, inputValue);  
+}
+
+
+/* v  add a button for all save links */
+document.querySelectorAll('.js-save-quantity-link').forEach((saveLink) => {
+  /* v  on click "save" -> save input quantity */
+  saveLink.addEventListener('click', () => {
+    const productId = saveLink.dataset.productId; /* get product id */
+  
+    changeQuantity(productId);
+  })
+})
+
+
+
+document.querySelectorAll(`.quantity-input`).forEach((quantityInput) => {
+  quantityInput.addEventListener('keydown', (event) => {
+    const productId = quantityInput.dataset.productId;
+    if (event.key === 'Enter')
+    {
+      changeQuantity(productId);
+    }
     
   })
 })

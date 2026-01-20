@@ -95,7 +95,7 @@ export function updateQuantity(importedProductId, newQuantity){
   cart.forEach((cartItem) => {
     if(cartItem.productId === importedProductId)
     {
-      if (newQuantity > 0)
+      if ((newQuantity > 0) && (newQuantity < 1000))
       {
         cartItem.quantity = newQuantity;
         /* v  update html display */
