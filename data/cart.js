@@ -7,7 +7,7 @@ if (!cart)
   }, 
   {
     productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d',
-    quantity: 1
+    quantity: 2
   }];
 }
 
@@ -32,12 +32,13 @@ export function addToCart(importedProductId){
       matchingItem = cartItem;
     }  
   })
-
+  
   if (matchingItem)
   {
     matchingItem.quantity += addToCartQuantity;
   } /* ^  dealing with duplicates */
   else {
+    /* v  what each cart object item will have */
     cart.push({
       productId: importedProductId,
       quantity: addToCartQuantity
@@ -87,4 +88,24 @@ export function calculateCartQuantity(){
   });
   
   return cartTotalQuantity;
+}
+
+/* v  update cart quantity clicking save link */
+export function updateQuantity(importedProductId, newQuantity){
+  cart.forEach((cartItem) => {
+    if(cartItem.productId === importedProductId)
+    {
+      if (newQuantity > 0)
+      {
+        cartItem.quantity = newQuantity;
+        /* v  update html display */
+        document.querySelector(`.js-quantity-label-${importedProductId}`).innerHTML = newQuantity;
+      }
+
+      console.log(cart);
+      updateCartQuantity();
+      saveToStorage();
+    }
+   
+  })
 }

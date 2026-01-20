@@ -1,4 +1,4 @@
-import {cart, removeFromCart, calculateCartQuantity} from '../data/cart.js';
+import {cart, removeFromCart, calculateCartQuantity, updateQuantity} from '../data/cart.js';
 import {products} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
@@ -7,10 +7,13 @@ let cartSummaryHTML = '';
 
 cart.forEach((cartItem) => {
   const productId = cartItem.productId;
-
+  /* ^  takes cart items product id */
   let matchingProduct;
 
+  /* v  loop thru every item in products */
   products.forEach((product) => {
+    /* v  if the cart item id is found in products list 
+            matchingProduct gets gets all of product's properties */
     if (product.id === productId)
     {
       matchingProduct = product;
@@ -37,11 +40,17 @@ cart.forEach((cartItem) => {
           </div>
           <div class="product-quantity">
             <span>
-              Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+              Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}"
+              >${cartItem.quantity}</span>
             </span>
-            <span class="update-quantity-link link-primary">
+            <span class="update-quantity-link link-primary js-update-link"
+            data-product-id="${matchingProduct.id}">
               Update
             </span>
+            <input class="quantity-input js-quantity-input-${matchingProduct.id}"> 
+            <span class="save-quantity-link link-primary js-save-quantity-link"
+            data-product-id="${matchingProduct.id}">Save</span>
+
             <span class="delete-quantity-link link-primary js-delete-link" 
             data-product-id="${matchingProduct.id}">
               Delete
@@ -97,32 +106,74 @@ cart.forEach((cartItem) => {
     </div>
   `;
 });
-
+/* v  turns it into actual html */
 document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
 console.log(cartSummaryHTML);
 
+
+/* v  display cartquantity in middle link */
+export function updateCartQuantity (){
+  /*             ^ updates the html. thats why its here instead of cart.js*/
+  let cartTotalQuantity = calculateCartQuantity(); /* imported from cart.js */
+  
+  /* v  display cartQuantity */
+  document.querySelector('.js-middle-checkout-link').innerHTML = cartTotalQuantity;
+}
+
+let productsRemoved = 0;
+let productsRemovedChecker = 0;
+
+
+/* v  create delete product link */
 document.querySelectorAll('.js-delete-link').forEach((link) => {
   link.addEventListener('click', () => {
     const productId = link.dataset.productId;
-    removeFromCart(productId);
-    let container = 
-    document.querySelector(`.js-cart-item-container-${productId}`)
+    removeFromCart(productId); /* removes the cart item from cart*/
+    let container = document.querySelector(`.js-cart-item-container-${productId}`);
+    /* ^  log the item that was deleted */
     console.log(container)
-    container.remove();
-
+    container.remove(); /* removes DOM object */
     console.log(cart);
+
   })
   
 })
 
 
-export function updateCartQuantity (){
-  /*             ^ updates the html. thats why its here instead of cart.js*/
-  let cartTotalQuantity = calculateCartQuantity();
+/* v  add a button for all update links */
+document.querySelectorAll('.js-update-link').forEach((updateLink) => {
+  updateLink.addEventListener('click', () => {
+    const productId = updateLink.dataset.productId;
+    /* console.log(productId); */
+
+    let container = 
+    document.querySelector(`.js-cart-item-container-${productId}`);
+    container.classList.add('is-editing-quantity');
+    
+    
+  })
+})
+
+
+/* v  add a button for all save links */
+document.querySelectorAll('.js-save-quantity-link').forEach((saveLink, index) => {
+  saveLink.addEventListener('click', () => {
+    const productId = saveLink.dataset.productId;
+    //console.log(productId, 'id');
+    let container = /* v  didnt fit so its in the next line. selects specific product */
+    document.querySelector(`.js-cart-item-container-${productId}`);
+    container.classList.remove('is-editing-quantity');
   
-  /* v  display cartQuantity */
-  document.querySelector('.js-middle-checkout-link').innerHTML = cartTotalQuantity;
-}
+    /* v  get inputfield's value */
+    let inputElement = document.querySelector(`.js-quantity-input-${productId}`);
+    /* v  get turn input fields value to number */
+    let inputValue = Number(inputElement.value);
+
+    updateQuantity(productId, inputValue);
+    
+  })
+})
+
 
 updateCartQuantity();
 

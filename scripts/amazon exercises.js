@@ -68,7 +68,7 @@ document.querySelector('.js-products-grid').innerHTML = displayProductsHTML;
 
 function updateCartQuantity (){
   /*             ^ updates the html. thats why its here instead of cart.js */
-  let cartTotalQuantity = calculateCartQuantity();
+  let cartTotalQuantity = calculateCartQuantity(); /* imported from cart.js */
   
   /* v  display cartQuantity in the cart */
   if (cartTotalQuantity > 0)
