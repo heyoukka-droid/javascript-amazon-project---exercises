@@ -28,12 +28,13 @@ export function addToCart(importedProductId){
   let addToCartQuantity = Number(document.querySelector(`.js-quantity-selector-${importedProductId}`).value);
   /* v  logic for dealing with duplicates */
   let matchingItem;
+
   cart.forEach((cartItem) => {
     if (importedProductId === cartItem.productId)
     {
       matchingItem = cartItem;
     }  
-  })
+  });
   
   if (matchingItem)
   {
@@ -111,4 +112,19 @@ export function updateQuantity(importedProductId, newQuantity){
     }
    
   })
+}
+
+
+export function updateDeliveryOption(importedProductId, deliveryOptionId){
+  let matchingItem;
+
+  cart.forEach((cartItem) => {
+    if (importedProductId === cartItem.productId)
+    {
+      matchingItem = cartItem;
+    }  
+  });
+  
+  matchingItem.deliveryOptionId = deliveryOptionId;
+  saveToStorage();
 }
