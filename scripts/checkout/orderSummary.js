@@ -1,11 +1,12 @@
 import {cart, removeFromCart, calculateCartQuantity, 
-  updateQuantity, updateDeliveryOption, updateCartQuantity} from '../../data/cart.js';
+  updateQuantity, updateDeliveryOption} from '../../data/cart.js';
 import {products, getProduct} from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
 import { renderPaymentSummary } from './paymentSummary.js';
+import { renderCheckoutHeader } from './checkoutHeader.js';
 
 
 export function renderOrderSummary(){
@@ -135,9 +136,19 @@ export function renderOrderSummary(){
       let container = document.querySelector(`.js-cart-item-container-${productId}`);
       /* ^  log the item that was deleted */
       console.log(container)
-      container.remove(); /* removes DOM object */
-      console.log(cart);
+      
+      //container.remove(); /* removes DOM object */
+      let cartItemToSplice = 0;
+      cart.forEach((cartItem) => {
+        if (productId === cartItem.productId)
+        {
+          cart.splice(cartItemToSplice, 1)
+        }
+      cartItemToSplice++;
+      });
 
+      renderOrderSummary();
+      console.log(cart);
     })
     
   })
@@ -210,5 +221,5 @@ export function renderOrderSummary(){
   })
 
 
-  updateCartQuantity();
+  renderCheckoutHeader()
 }
