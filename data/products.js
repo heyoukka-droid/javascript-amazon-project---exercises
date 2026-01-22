@@ -1,3 +1,19 @@
+export function getProduct(productId){
+  let matchingProduct;
+
+  /* v  loop thru every item in products */
+  products.forEach((product) => {
+    /* v  if the cart item id is found in products list 
+            matchingProduct gets gets all of product's properties */
+    if (product.id === productId)
+    {
+      matchingProduct = product;
+    }
+  });
+
+  return matchingProduct;
+}
+
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",

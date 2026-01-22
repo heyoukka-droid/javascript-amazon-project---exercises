@@ -1,10 +1,11 @@
 import {cart, removeFromCart, calculateCartQuantity, 
   updateQuantity, updateDeliveryOption, updateCartQuantity} from '../../data/cart.js';
-import {products} from '../../data/products.js';
+import {products, getProduct} from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import {deliveryOptions} from '../../data/deliveryOptions.js';
+import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
+import { renderPaymentSummary } from './paymentSummary.js';
 
 
 export function renderOrderSummary(){
@@ -14,29 +15,14 @@ export function renderOrderSummary(){
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
     /* ^  takes cart items product id */
-    let matchingProduct;
+    const matchingProduct = getProduct(productId);
 
-    /* v  loop thru every item in products */
-    products.forEach((product) => {
-      /* v  if the cart item id is found in products list 
-              matchingProduct gets gets all of product's properties */
-      if (product.id === productId)
-      {
-        matchingProduct = product;
-      }
-    });
+    
     console.log(matchingProduct, 'matching product');
 
     const deliveryOptionId = cartItem.deliveryOptionId;
 
-    let deliveryOption;
-
-    deliveryOptions.forEach((option) => {
-      if (option.id === deliveryOptionId)
-      {
-        deliveryOption = option;
-      }
-    });
+    const deliveryOption = getDeliveryOption(deliveryOptionId);
 
     const today = dayjs();
     const deliveryDate = today.add(deliveryOption.deliveryDays, 'days');
@@ -199,7 +185,7 @@ export function renderOrderSummary(){
   })
 
 
-
+  /* v  add on enter works for saving */
   document.querySelectorAll(`.quantity-input`).forEach((quantityInput) => {
     quantityInput.addEventListener('keydown', (event) => {
       const productId = quantityInput.dataset.productId;
@@ -212,13 +198,14 @@ export function renderOrderSummary(){
   })
 
 
-
+  /* v  add choose a delivery option */
   document.querySelectorAll('.js-delivery-option').forEach((element) => {
     element.addEventListener('click', () => {
       const productId = element.dataset.productId;
       const deliveryOptionId = element.dataset.deliveryOptionId;
-      updateDeliveryOption(productId, deliveryOptionId);
+      updateDeliveryOption(productId, deliveryOptionId); /* save delivery option */
       renderOrderSummary();
+      renderPaymentSummary();
     })
   })
 

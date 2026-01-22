@@ -1,3 +1,5 @@
+import {renderPaymentSummary} from '../scripts/checkout/paymentSummary.js';
+
 export let cart = JSON.parse(localStorage.getItem('cart'));
 if (!cart)
 {
@@ -108,6 +110,7 @@ export function updateQuantity(importedProductId, newQuantity){
 
       console.log(cart);
       updateCartQuantity();
+      renderPaymentSummary();
       saveToStorage();
     }
    
