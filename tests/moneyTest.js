@@ -24,7 +24,7 @@ console.log('converts cents wuith decimals into dollars')
 if (formatCurrency(2000.5) === '20.01')
 {
   console.log('yos');
-} else 
+} else
 {
   console.log('nou')
 }
