@@ -41,17 +41,15 @@ export function calculateDeliveryOption(deliveryOption){
     for (let i = 0; i < totalDays; i++)
     {
       day = day.add(1, 'd');
-      console.log(day)
       if (day.format('dddd') === 'Saturday' || day.format('dddd') === 'Sunday')
       {
-        totalDays += 1
-        console.log('weekedn')
+        totalDays += 1;
       }
     }
   }
   isWeekend(today);
 
   const deliveryDate = today.add(totalDays, 'days');
-  const dateString = deliveryDate.format('dddd, MMMM D')
+  const dateString = deliveryDate.format('dddd, MMMM D');
   return dateString;
 }
