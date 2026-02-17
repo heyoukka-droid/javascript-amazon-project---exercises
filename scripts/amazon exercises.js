@@ -99,13 +99,9 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     //const { productId } = button.dataset; // 13h destructured version
     
     addedText(timeoutId, productId);
-    
     addToCart(productId); // function in cart.js file
-
     console.log(button.dataset)
-
     updateCartQuantity();
-
     console.log(cart)
   })
 })
