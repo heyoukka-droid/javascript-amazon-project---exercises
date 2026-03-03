@@ -1,3 +1,5 @@
+console.log('import from money.js')
+
 import { formatCurrency } from "../../scripts/utils/money.js";
 
 describe('test suite: formatCurrency', () => {

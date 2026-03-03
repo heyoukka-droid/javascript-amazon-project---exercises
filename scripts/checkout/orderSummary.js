@@ -9,8 +9,8 @@ import {deliveryOptions, getDeliveryOption,
 import { renderPaymentSummary } from './paymentSummary.js';
 import { renderCheckoutHeader } from './checkoutHeader.js';
 
-
 export function renderOrderSummary(){
+
   /* v  generate html for each cart item */
   let cartSummaryHTML = '';
 
@@ -18,7 +18,7 @@ export function renderOrderSummary(){
     const productId = cartItem.productId;
     /* ^  takes cart items product id */
     const matchingProduct = getProduct(productId);
-    console.log(matchingProduct, 'matching product');
+    /* console.log(matchingProduct, 'matching product'); */
 
     const deliveryOptionId = cartItem.deliveryOptionId;
     const deliveryOption = getDeliveryOption(deliveryOptionId);
@@ -28,7 +28,7 @@ export function renderOrderSummary(){
 
     cartSummaryHTML +=
     `
-    <div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
+    <div class="cart-item-container js-cart-item-container js-cart-item-container-${matchingProduct.id}">
         <div class="delivery-date">
           Delivery date: ${dateString}
         </div>
@@ -44,7 +44,7 @@ export function renderOrderSummary(){
             <div class="product-price">
               $${formatCurrency(matchingProduct.priceCents)}
             </div>
-            <div class="product-quantity">
+            <div class="product-quantity js-product-quantity-${matchingProduct.id}">
               <span>
                 Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}"
                 >${cartItem.quantity}</span>
@@ -58,7 +58,8 @@ export function renderOrderSummary(){
               <span class="save-quantity-link link-primary js-save-quantity-link"
               data-product-id="${matchingProduct.id}">Save</span>
 
-              <span class="delete-quantity-link link-primary js-delete-link" 
+              <span class="delete-quantity-link link-primary js-delete-link 
+                js-delete-link-${matchingProduct.id}" 
               data-product-id="${matchingProduct.id}">
                 Delete
               </span>
@@ -114,8 +115,6 @@ export function renderOrderSummary(){
   document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
 
   
-  let productsRemoved = 0;
-  let productsRemovedChecker = 0;
 
 
   /* v  create delete product link */
@@ -125,7 +124,7 @@ export function renderOrderSummary(){
       removeFromCart(productId); /* removes the cart item from cart*/
       let container = document.querySelector(`.js-cart-item-container-${productId}`);
       /* ^  log the item that was deleted */
-      console.log(container)
+      /* console.log(container) */
       
       //container.remove(); /* removes DOM object */
       let cartItemToSplice = 0;
@@ -138,7 +137,7 @@ export function renderOrderSummary(){
       });
 
       renderOrderSummary();
-      console.log(cart);
+      /* console.log(cart); */
     })
     
   })
@@ -155,7 +154,7 @@ export function renderOrderSummary(){
       container.classList.add('is-editing-quantity');
       
       
-    })
+    });
   })
 
 

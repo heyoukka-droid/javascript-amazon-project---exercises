@@ -9,7 +9,6 @@ export function renderCheckoutHeader(){
       
       totalItemsQuantity += cartItem.quantity;
     });
-    console.log(totalItemsQuantity)
 
   const checkoutHeaderHTML = 
   `
