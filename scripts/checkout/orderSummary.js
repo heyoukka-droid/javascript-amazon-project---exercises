@@ -79,7 +79,7 @@ export function renderOrderSummary(){
 
   function deliveryOptionsHTML(matchingProduct, cartItem){
     let html = '';
-    deliveryOptions.forEach((deliveryOption) => {
+    deliveryOptions.forEach((deliveryOption, index) => {
       const dateString = calculateDeliveryOption(deliveryOption);
 
       const priceString = 
@@ -90,11 +90,13 @@ export function renderOrderSummary(){
 
       html +=
       `
-        <div class="delivery-option js-delivery-option"
+        <div class="delivery-option js-delivery-option
+        js-test-deliveryoption-${matchingProduct.id}-${deliveryOption.id}"
           data-product-id="${matchingProduct.id}"
           data-delivery-option-id="${deliveryOption.id}">
           <input type="radio" ${isChecked ? 'checked' : ''}
-            class="delivery-option-input"
+            class="delivery-option-input 
+            js-test-deliveryoption-input-${matchingProduct.id}-${deliveryOption.id}"
             name="delivery-option-${matchingProduct.id}">
           <div>
             <div class="delivery-option-date">

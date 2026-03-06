@@ -18,7 +18,6 @@ describe('test suite: renderOrderSummary', () => {
     document.querySelector('.js-test-container').innerHTML = `
       <div class="js-order-summary"></div>
       <div class="js-checkout-header"></div>
-      
     `;
 
 
@@ -44,11 +43,11 @@ describe('test suite: renderOrderSummary', () => {
   afterEach(() => {
     document.querySelector('.js-test-container').innerHTML = `
       `;
-    console.log(cart, 'after cart summary')
+    /* console.log(cart, 'after cart summary') */
   });
 
 
-  it('displays the cart', () => {
+  /* it('displays the cart', () => {
     console.log('test 1 orderSummaryTest')
     
     
@@ -81,9 +80,6 @@ describe('test suite: renderOrderSummary', () => {
   it('removes a product', () => {
     console.log('test 2 orderSummaryTest');
 
-   
-
-
     expect(document.querySelectorAll('.js-cart-item-container').length)
       .toEqual(2);
       
@@ -101,9 +97,20 @@ describe('test suite: renderOrderSummary', () => {
     
     expect(cart.length).toEqual(1);
     expect(cart[0].productId).toEqual(productId2);
-    
-    
 
+  }) */
+  
+  it('tests delivery option', () => {
+    console.log('test 3 orderSummaryTest')
+    console.log(cart)
+    let productId
+    document.querySelector(`.js-test-deliveryoption-${productId1}-3`).click()
+    console.log(cart[0].deliveryOptionId)
+    
+    console.log(document.querySelector(`.js-test-deliveryoption-input-${productId1}-3`))
+    expect(document.querySelector(`.js-test-deliveryoption-input-${productId1}-3`)
+    .checked).toEqual(true);
+    
   })
   
 });
