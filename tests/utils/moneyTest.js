@@ -1,5 +1,3 @@
-console.log('import from money.js')
-
 import { formatCurrency } from "../../scripts/utils/money.js";
 
 describe('test suite: formatCurrency', () => {
@@ -13,5 +11,13 @@ describe('test suite: formatCurrency', () => {
 
   it('rounds up nearest cent', () => {
     expect(formatCurrency(2000.5)).toEqual('20.01');
+  });
+
+  it('rounds down to nearest cent', () => {
+    expect(formatCurrency(2000.4)).toEqual('20.00')
+  });
+
+  it('rounds down to nearest cent', () => {
+    expect(formatCurrency(-2000.4)).toEqual('-20.00')
   });
 });
